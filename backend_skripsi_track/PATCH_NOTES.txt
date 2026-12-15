@@ -1,0 +1,59 @@
+PEMBARUAN SKRIPSITRACK
+=====================
+
+Perubahan:
+1. Form mahasiswa: fakultas dipilih lebih dahulu; pilihan program studi difilter
+   berdasarkan fakultas yang dipilih.
+2. Program studi baru dapat ditautkan ke fakultas saat dibuat dari form mahasiswa.
+3. Admin dapat membuat akun dosen langsung dari halaman Pengelolaan Akses Mahasiswa.
+   Akun dosen baru otomatis muncul pada dropdown dosen pembimbing.
+4. Lupa password tetap mendukung mahasiswa (NIM), dosen (NIP), dan admin (email).
+   Reset memakai OTP email sebelum password baru dapat disimpan.
+
+LANGKAH BACKEND (Laragon 6 / PHP 8.3):
+1. Cadangkan database terlebih dahulu.
+2. Salin folder backend_skripsi_track ke direktori proyek Laragon.
+3. Pastikan konfigurasi database dan SMTP pada file .env benar.
+4. Buka terminal pada folder backend, jalankan:
+      php artisan migrate
+   Migrasi baru menambahkan fakultas_id pada referensi_program_studi.
+5. Jalankan API seperti biasa:
+      php artisan serve
+
+LANGKAH FLUTTER:
+1. Salin folder skripsi_track ke lokasi proyek Flutter.
+2. Jalankan:
+      flutter pub get
+      flutter run
+
+CATATAN DATA PROGRAM STUDI:
+Program studi lama yang sebelumnya belum terhubung ke fakultas tidak otomatis
+ditebakkan ke fakultas tertentu. Saat pertama kali digunakan, pilih fakultas
+lalu gunakan tombol "Tambah program studi" dan masukkan nama program studi
+yang sudah ada. Backend akan menghubungkan data program studi lama tersebut
+ke fakultas yang dipilih (tidak membuat duplikat).
+
+RESET PASSWORD:
+Pastikan MAIL_MAILER / konfigurasi SMTP di .env backend aktif agar OTP dapat
+dikirim ke email akun. Untuk alasan keamanan, pengguna tetap harus memasukkan
+OTP sebelum mengatur password baru.
+
+PENGUJIAN:
+Sintaks PHP controller, route, dan migrasi telah diperiksa dengan php -l.
+Pengujian PHPUnit otomatis belum dapat dijalankan pada lingkungan pemeriksaan
+ini karena ekstensi PHP DOM, mbstring, dan xmlwriter tidak tersedia.
+
+
+PERBAIKAN ALUR PENGAJUAN SIDANG (15 DESEMBER 2026):
+1. Dialog konfirmasi mahasiswa hanya menampilkan tombol Batal dan Kirim pengajuan.
+   Kolom, validasi, dan pengiriman Judul Skripsi sudah dihapus dari Flutter.
+2. Backend menerima pengajuan tanpa judul skripsi. Jika judul sudah tersimpan pada
+   profil mahasiswa, data tersebut boleh dipertahankan; jika kosong, nilainya NULL.
+3. Setelah mahasiswa mengirim, status pengajuan disimpan sebagai
+   menunggu_persetujuan. Status tidak berubah menjadi disetujui dari sisi mahasiswa.
+4. Status baru menjadi disetujui setelah dosen pembimbing yang berwenang memproses
+   persetujuan dan jadwal sidang berhasil disimpan dalam transaksi database.
+5. Untuk database lama, jalankan php artisan migrate agar kolom pengajuan_sidang.judul_skripsi
+   menjadi nullable. Untuk instalasi baru, definisi tabel juga sudah nullable.
+
+Migrasi kompatibilitas database lama: 2026_12_15_000003_make_pengajuan_sidang_judul_nullable.php.

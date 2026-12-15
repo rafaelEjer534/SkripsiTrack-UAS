@@ -1,0 +1,23 @@
+# File rahasia
+**/.env
+**/.env.*
+!**/.env.example
+
+# Laravel dependencies
+**/vendor/
+
+# Flutter generated files
+**/build/
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+
+# Node dependencies
+**/node_modules/
+
+# Temporary files
+**/coverage/
+**/.DS_Store
+**/Thumbs.db
+# Laravel runtime cache
+backend_skripsi_track/storage/framework/cache/data/**
